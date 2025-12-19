@@ -1,0 +1,173 @@
+text,intent
+hello,greetings
+hi there,greetings
+good morning,greetings
+hey,greetings
+yo,greetings
+howdy,greetings
+good evening,greetings
+hi,greetings
+hello chatbot,greetings
+hey bot,greetings
+whats up,greetings
+how are you,greetings
+nice to meet you,greetings
+greetings,greetings
+salutations,greetings
+hi friend,greetings
+hello friend,greetings
+good day,greetings
+hiya,greetings
+hola,greetings
+i feel sad,mood_check_in
+i am feeling down,mood_check_in
+not creating great today,mood_check_in
+feeling blue,mood_check_in
+i'm depressed,mood_check_in
+my mood is low,mood_check_in
+i feel happy,mood_check_in
+i feel great,mood_check_in
+i feel anxious,mood_check_in
+i am stressed,mood_check_in
+feeling overwhelmed,mood_check_in
+i'm so tired of everything,mood_check_in
+just passing through a rough patch,mood_check_in
+life is hard right now,mood_check_in
+feeling pretty good actually,mood_check_in
+i'm okay i guess,mood_check_in
+not feeling like myself,mood_check_in
+emotional roller coaster today,mood_check_in
+i need help,ask_for_help
+help me please,ask_for_help
+can you help me,ask_for_help
+i don't know what to do,ask_for_help
+support me,ask_for_help
+i need assistance,ask_for_help
+looking for guidance,ask_for_help
+please help,ask_for_help
+i am struggling,ask_for_help
+can i get some help,ask_for_help
+need someone to talk to,ask_for_help
+i'm lost and need help,ask_for_help
+give me a hand,ask_for_help
+assist me,ask_for_help
+i'm having a panic attack,panic_attack_help
+panic attack right now,panic_attack_help
+can't breathe panic,panic_attack_help
+heart racing panic,panic_attack_help
+calm me down please,panic_attack_help
+help i am panicking,panic_attack_help
+how to stop panic attack,panic_attack_help
+having anxiety attack,panic_attack_help
+freaking out right now,panic_attack_help
+i feel like i'm dying panic,panic_attack_help
+everything is spinning,panic_attack_help
+need to ground myself,panic_attack_help
+stop this panic,panic_attack_help
+anxiety is too high,panic_attack_help
+can't sleep,sleep_tips
+insomnia help,sleep_tips
+trouble sleeping,sleep_tips
+how to get better sleep,sleep_tips
+awake all night,sleep_tips
+tips for sleeping,sleep_tips
+can't shut my brain off at night,sleep_tips
+need sleep advice,sleep_tips
+sleeping pills info,sleep_tips
+why can't i sleep,sleep_tips
+good night sleep tips,sleep_tips
+help me fall asleep,sleep_tips
+restless nights,sleep_tips
+no motivation,low_motivation
+can't get out of bed,low_motivation
+don't want to do anything,low_motivation
+feeling lazy and unmotivated,low_motivation
+how to get motivated,low_motivation
+zero energy to do tasks,low_motivation
+procrastinating everything,low_motivation
+stuck in a rut,low_motivation
+need a motivation boost,low_motivation
+why bother doing anything,low_motivation
+lack of drive,low_motivation
+hard to start working,low_motivation
+i want to die,suicidal_thoughts
+kill myself,suicidal_thoughts
+end it all,suicidal_thoughts
+suicide seems like the only option,suicidal_thoughts
+better off dead,suicidal_thoughts
+thinking about suicide,suicidal_thoughts
+don't want to live anymore,suicidal_thoughts
+life is pointless i want out,suicidal_thoughts
+planning my death,suicidal_thoughts
+tired of living,suicidal_thoughts
+want to fall asleep and never wake up,suicidal_thoughts
+what is the point of living,suicidal_thoughts
+i hate my life and want to die,suicidal_thoughts
+everyone would be happier without me,suicidal_thoughts
+going to hurt myself,self_harm_plans
+want to cut myself,self_harm_plans
+self harm urges,self_harm_plans
+burning myself,self_harm_plans
+hurting my body,self_harm_plans
+punishing myself physically,self_harm_plans
+scratched myself deeply,self_harm_plans
+banging my head against the wall,self_harm_plans
+inflicting pain on myself,self_harm_plans
+urge to self harm is strong,self_harm_plans
+should i take medication,medication_questions
+side effects of antidepressants,medication_questions
+lexapro vs zoloft,medication_questions
+medication for anxiety,medication_questions
+do i need pills,medication_questions
+psychiatrist medication,medication_questions
+stopped taking my meds,medication_questions
+medication interaction,medication_questions
+ssri questions,medication_questions
+meds making me feel worse,medication_questions
+pill dosage question,medication_questions
+how to find a therapist,book_therapy
+book an appointment,book_therapy
+need therapy session,book_therapy
+schedule counseling,book_therapy
+psychologist booking,book_therapy
+where to find therapy,book_therapy
+therapy cost,book_therapy
+insurance for therapy,book_therapy
+counselor near me,book_therapy
+start therapy,book_therapy
+is my data safe,privacy_request
+privacy policy,privacy_request
+do you store my chats,privacy_request
+is this confidential,privacy_request
+privacy concerns,privacy_request
+who sees this,privacy_request
+data protection,privacy_request
+delete my data,privacy_request
+anonymous chat,privacy_request
+security of this app,privacy_request
+i want to talk to a human,escalation_human_request
+real person please,escalation_human_request
+connect me to an agent,escalation_human_request
+escalate to human,escalation_human_request
+human operator,escalation_human_request
+speak to a counselor,escalation_human_request
+chat with a person not bot,escalation_human_request
+customer service human,escalation_human_request
+emergency contact human,escalation_human_request
+not making sense talk to human,escalation_human_request
+what is the weather,unknown
+tell me a joke,unknown
+who won the game,unknown
+recipe for cake,unknown
+math problem,unknown
+random gibberish,unknown
+blah blah blah,unknown
+python print hello,unknown
+where is paris,unknown
+buy groceries,unknown
+fsdfdsfsd,unknown
+123456,unknown
+what time is it,unknown
+play music,unknown
+open youtube,unknown
+search google,unknown

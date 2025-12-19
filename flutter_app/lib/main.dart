@@ -29,10 +29,10 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('MindHealth Chatbot'),
       ),
-      body: Center(
+      body: const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
+          children: [
             Icon(Icons.health_and_safety, size: 64, color: Colors.blue),
             SizedBox(height: 16),
             Text(

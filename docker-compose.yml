@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: mindhealth-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/logs:/app/logs
+      - ./backend/queue:/app/queue
+      - ./backend/kb:/app/kb
+    environment:
+      - ENV=development
+      - LOG_LEVEL=info
+    restart: unless-stopped
+
+  worker:
+    build: ./backend
+    container_name: mindhealth-worker
+    command: python worker.py
+    volumes:
+      - ./backend/logs:/app/logs
+      - ./backend/queue:/app/queue
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Optional DB for future use
+  # db:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_USER: user
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: mindhealth
+  #   ports:
+  #     - "5432:5432"

@@ -6,3 +6,8 @@ faiss-cpu
 transformers
 pytest
 httpx
+scikit-learn
+pandas
+numpy
+joblib
+google-generativeai

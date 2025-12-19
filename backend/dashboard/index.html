@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindHealth Clinician Triage</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f9; }
+        header { background-color: #2c3e50; color: white; padding: 10px 20px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+        h1 { margin: 0; font-size: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; border-radius: 5px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #34495e; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        .danger { color: #e74c3c; font-weight: bold; }
+        .btn { padding: 5px 10px; border: none; border-radius: 3px; cursor: pointer; font-size: 0.9rem; margin-right: 5px; }
+        .btn-resolve { background-color: #27ae60; color: white; }
+        .btn-note { background-color: #3498db; color: white; }
+        .notes-area { font-size: 0.85rem; color: #666; margin-top: 5px; }
+        .refresh-btn { background-color: #e67e22; color: white; border: none; padding: 8px 15px; border-radius: 3px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MindHealth Triage Dashboard</h1>
+    <button class="refresh-btn" onclick="fetchQueue()">Refresh Queue</button>
+</header>
+
+<table id="queue-table">
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>User ID</th>
+            <th>Risk Score</th>
+            <th>Message</th>
+            <th>Reason</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Items will be populated here -->
+    </tbody>
+</table>
+
+<script>
+    async function fetchQueue() {
+        const tbody = document.querySelector('#queue-table tbody');
+        tbody.innerHTML = '<tr><td colspan="6">Loading...</td></tr>';
+        
+        try {
+            const res = await fetch('/api/v1/triage');
+            const data = await res.json();
+            
+            tbody.innerHTML = '';
+            
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6">No active triage items.</td></tr>';
+                return;
+            }
+
+            data.forEach((item, index) => {
+                const date = new Date(item.timestamp * 1000).toLocaleString();
+                const notes = item.notes ? item.notes.map(n => `<div><em>${n.author}: ${n.note}</em></div>`).join('') : '';
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${date}</td>
+                    <td>${item.user_id}</td>
+                    <td class="danger">${item.crisis_score}</td>
+                    <td>${item.user_text}
+                        <div class="notes-area">${notes}</div>
+                    </td>
+                    <td>${item.reason}</td>
+                    <td>
+                        <button class="btn btn-note" onclick="addNote(${index})">Add Note</button>
+                        <button class="btn btn-resolve" onclick="resolveItem(${index})">Mark Handled</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        } catch (err) {
+            tbody.innerHTML = '<tr><td colspan="6">Error loading data.</td></tr>';
+            console.error(err);
+        }
+    }
+
+    async function resolveItem(index) {
+        if (!confirm('Are you sure you want to resolve this item?')) return;
+        
+        await fetch(`/api/v1/triage/${index}/resolve`, { method: 'POST' });
+        fetchQueue();
+    }
+
+    async function addNote(index) {
+        const note = prompt("Enter note:");
+        if (!note) return;
+        
+        await fetch(`/api/v1/triage/${index}/note`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ note })
+        });
+        fetchQueue();
+    }
+
+    // Initial load
+    fetchQueue();
+    // Auto refresh every 30s
+    setInterval(fetchQueue, 30000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mindhealth-backend
+  labels:
+    app: mindhealth-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mindhealth-backend
+  template:
+    metadata:
+      labels:
+        app: mindhealth-backend
+    spec:
+      containers:
+      - name: backend
+        image: gcr.io/my-project/mindhealth-backend:latest
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: backend-config
+        - secretRef:
+            name: backend-secrets
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
